@@ -1,0 +1,24 @@
+# The @argszero/dsh-team-default-resume bundle patch.
+#
+# It needs no deployment-specific config to mount. Mounted alongside
+# @deepseek-ai/dsh-agent-team, it saves Team mode on for a stored blank Session
+# that is reused as a new conversation (agent/created announced with
+# source 'resume'), where agent-team's own defaultEnabled only covers
+# source 'startup'.
+#
+# Mount it next to the agent-team row you already configure with
+# defaultEnabled: true, so a "New Session" in a workspace that already holds
+# an unsent blank Session gets the same default as a freshly created one.
+#
+# Tune via a profile layer if desired:
+#
+#   - set:
+#       - id: team-default-resume
+#         config:
+#           enabled: true        # false mounts nothing (default true)
+#           observeOnly: false   # true = log only, do not call setEnabled
+#           warnLimit: 5         # bounded diagnostics; 0 silences them
+
+- insert:
+    - id: team-default-resume
+      name: '@argszero/dsh-team-default-resume'
